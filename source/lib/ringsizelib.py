@@ -134,13 +134,13 @@ def to_size_fmt(cir: float, fmt: str) -> int | float | str | None:
 def to_cir(size: float, fmt: str) -> float:
     if fmt == "CH":
         return size + 40.0
-
-    if fmt == "UK":
+    elif fmt == "UK":
         return UK_BASE_CIR + UK_STEP_CIR * size
+    elif fmt in {"US", "JP", "HK"}:
+        if fmt == "JP":
+            size = JP_TO_US_SIZE_MAP[size]
+        elif fmt == "HK":
+            size = HK_TO_US_SIZE_MAP[size]
+        return US_BASE_CIR + US_STEP_CIR * size
 
-    # US\JP\HK
-    if fmt == "JP":
-        size = JP_TO_US_SIZE_MAP[size]
-    elif fmt == "HK":
-        size = HK_TO_US_SIZE_MAP[size]
-    return US_BASE_CIR + US_STEP_CIR * size
+    return ValueError
