@@ -85,7 +85,7 @@ def to_size(cir: float, fmt: str) -> int | float | tuple[int, bool] | None:
         size = round(cir - 40.0, 2)
         if size >= 0.0:
             return size
-
+        return
     elif fmt in {"US", "JP", "HK"}:
         size = round((cir - US_BASE_CIR) / US_STEP_CIR, 2)
         if size >= 0.0:
@@ -99,7 +99,7 @@ def to_size(cir: float, fmt: str) -> int | float | tuple[int, bool] | None:
                 for size_hk, size_us in HK_TO_US_SIZE_MAP.items():
                     if _eq(size, size_us):
                         return size_hk
-
+        return
     elif fmt == "UK":
         import string
 
@@ -110,6 +110,9 @@ def to_size(cir: float, fmt: str) -> int | float | tuple[int, bool] | None:
                 integer += 1.0
             if integer < len(string.ascii_uppercase):
                 return int(integer), 0.25 < fraction < 0.75
+        return
+
+    return ValueError(f"Unknown ring size format: {fmt!r}")
 
 
 def to_size_fmt(cir: float, fmt: str) -> int | float | str | None:
@@ -143,4 +146,4 @@ def to_cir(size: float, fmt: str) -> float:
             size = HK_TO_US_SIZE_MAP[size]
         return US_BASE_CIR + US_STEP_CIR * size
 
-    return ValueError
+    return ValueError(f"Unknown ring size format: {fmt!r}")
